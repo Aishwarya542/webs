@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -26,7 +26,9 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat '"%DOCKER%" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+                bat '"%DOCKER%" version'
+                bat '"%DOCKER%" build -t %IMAGE_NAME%:%BUILD_NUMBER% .'
+                bat '"%DOCKER%" tag %IMAGE_NAME%:%BUILD_NUMBER% %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
 
@@ -39,11 +41,12 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available in the local registry."
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} pushed successfully."
         }
 
         failure {
-            echo "Pipeline failed! Check the Console Output."
+            echo "Pipeline failed! Check Console Output."
         }
     }
 }
+```
